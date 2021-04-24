@@ -1,5 +1,15 @@
 MXP protocol is responsible for 3d scene synchronization. There are several other functional areas which are needed to build a distributed virtual environment. This chapter describes these other areas and their relation to MXP protocol.
 
+![Illustration of the big picture](/MoysheBenRabi/setp/wiki/images/mxp_big_picture.png?raw=true)
+
+*Illustration of the big picture.*
+
+# Bubble Cloud Model
+
+Networked virtual environments (Cloud) consist of simulations nodes (Bubble). One bubble has cubic or spherical volume. Bubbles in a simulation cloud do not necessarily form a cubic lattice. Bubbles may be sized and placed using various strategies. Bubbles can overlap. Locations in messages are always presented in local simulation coordinates relative to the center of the source bubble or parent object. Each bubble is linked to coexisting and adjacent bubbles to enable object perceptions, interactions and handovers between bubbles. Client (Participant) is connected to a single bubble at a time which is responsible for routing information from adjacent bubbles. Object is simulated by one bubble at a time even if it is located in shared volume. Handover is a process where object is handed over from one bubble to another in analogy with mobile devices and base stations.
+
+![Illustration of MXP bubble model architecture](/MoysheBenRabi/setp/wiki/images/mxp_bubble_model_architecture.png?raw=true)
+
 # Identity Management
 
 Identity management, authentication and authorization are well established areas. Identities are managed by open identity providers. Participant identity is represented by OpenId URL. Participant may authenticate to identity provider by any means available. Identity provider hands out OAuth tokens to participant. These tokens are then used to to authenticate to bubbles and other services. Bubbles and other services verify the tokens by invoking verification requests to the identity provider. This process can be optimized by using session authentication where client is authenticated only once per session by validating the one time token against identity service provider. After this the session is trusted. To avoid man in the middle attacks both MXP and HTTP connections should be encrypted. See [OpenId](https://en.wikipedia.org/wiki/Openid) and [OAuth](https://en.wikipedia.org/wiki/OAuth) for detailed description.
@@ -10,7 +20,7 @@ User groups are well established pattern for managing access rights for large gr
 
 Inventories are analogous to remote file systems with metadata support. Users and groups own inventories where data can be stored. Inventory service can be freely acquired from any compliant provider. Inventory service is not bound to the identity provider or home bubble of the owner. Each user and group can have zero to many inventories. See [OpenSimulator AssetServer Proposal](http://opensimulator.org/wiki/AssetServerProposal/ClientDocs) for detailed description of a protocol proposal.
 
-![Illustration of MXP service architecture.](/MoysheBenRabi/setp/wiki/images/mxp_service_architecture_3.png?raw=true)
+![Illustration of MXP service architecture](/MoysheBenRabi/setp/wiki/images/mxp_service_architecture_3.png?raw=true)
 
 *Illustration of MXP service architecture.*
 
@@ -32,8 +42,5 @@ See [OpenSimulator AssetServer Proposal](http://opensimulator.org/wiki/AssetServ
 * Textures: [Portable Network Graphics (PNG)](https://www.w3.org/TR/PNG)
 * Music and sounds: [Ogg](https://www.xiph.org/ogg)
 
-![Illustration of MXP service architecture.](/MoysheBenRabi/setp/wiki/images/mxp_big_picture.png?raw=true)
-
-*Illustration of the big picture.*
 
 
